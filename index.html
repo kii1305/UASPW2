@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <meta name="description" content="Kipay, aplikasi simulasi pembayaran tagihan dan isi pulsa.">
+  <title>Kipay — Semua Beres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#" data-view-link="dashboard" aria-label="Kipay, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">k<span>.</span></span>
+        <span class="brand-name">kipay<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">MENU UTAMA</div>
+      <nav class="primary-nav">
+        <button class="nav-link active" data-view-link="dashboard"><span class="nav-icon">⌂</span> Beranda</button>
+        <button class="nav-link" data-view-link="bills"><span class="nav-icon">▣</span> Bayar tagihan</button>
+        <button class="nav-link" data-view-link="tuition"><span class="nav-icon">▤</span> Biaya kuliah</button>
+        <button class="nav-link" data-view-link="topup"><span class="nav-icon">◉</span> Pulsa &amp; data</button>
+        <button class="nav-link" data-view-link="history"><span class="nav-icon">◷</span> Riwayat transaksi</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Butuh bantuan?</strong>
+          <p>Temukan jawaban seputar fitur Kipay.</p>
+          <button class="help-link-button" type="button" data-open-help>Lihat FAQ <span>↗</span></button>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">R</div>
+          <div class="profile-copy"><strong>Riski</strong><span>Pengguna Kipay</span></div>
+          <span class="more-icon" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">k<span>.</span></span><span class="brand-name">kipay<span class="brand-dot">.</span></span></div>
+        <div class="breadcrumb"><span>Pages</span><span class="crumb-slash">/</span><strong id="page-title">Beranda</strong></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" title="Aktifkan tema gelap"><span aria-hidden="true">☾</span></button>
+          <span class="secure-label"><span class="secure-dot"></span> Transaksi aman</span>
+          <button class="notification-button mobile-help-button" type="button" data-open-help aria-label="Pusat bantuan"><span aria-hidden="true">?</span></button>
+          <button class="notification-button" id="notifications-button" type="button" aria-label="Notifikasi"><span>♧</span><i></i></button>
+          <div class="avatar top-avatar" aria-label="Profil Riski">R</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard" aria-labelledby="welcome-title">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="sun-icon">✳</span> <span id="dashboard-date">JUMAT, 18 DESEMBER 2026</span></p>
+            <h1 id="welcome-title">Halo, Riski <span class="wave">✦</span></h1>
+            <p class="welcome-subtitle">Ada yang bisa kami bantu hari ini?</p>
+          </div>
+          <button class="button button-outline" data-view-link="history"><span class="button-icon">◷</span> Lihat riwayat</button>
+        </div>
+
+        <div class="hero-grid">
+          <article class="balance-card">
+            <div class="balance-card-top"><span>Saldo Kipay</span><span class="balance-chip"><i></i> Saldo aktif</span></div>
+            <div class="balance-amount">Rp <strong id="balance-value">2.450.000</strong></div>
+            <p class="balance-caption">Saldo simulasi untuk transaksi kamu</p>
+            <div class="balance-bottom">
+              <button class="balance-add" id="add-balance"><span>＋</span> Top up saldo</button>
+              <span class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2048</span>
+            </div>
+            <span class="balance-orb orb-one"></span><span class="balance-orb orb-two"></span>
+          </article>
+          <article class="promo-card">
+            <div class="promo-copy">
+              <span class="promo-label">BAYAR TANPA RIBET</span>
+              <h2>Satu aplikasi,<br>semua beres.</h2>
+              <p>Tagihan rutin sampai pulsa, semua dalam satu tempat.</p>
+              <button class="promo-cta" data-view-link="bills">Mulai bayar <span>→</span></button>
+            </div>
+            <div class="promo-illustration" aria-hidden="true">
+              <div class="promo-circle"></div><div class="promo-phone"><span></span><i></i><b></b><small></small></div>
+              <div class="promo-spark spark-a">✦</div><div class="promo-spark spark-b">✳</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading quick-heading">
+          <div><h2>Bayar lebih cepat</h2><p>Pilih layanan yang ingin kamu selesaikan</p></div>
+          <button class="text-button" data-view-link="bills">Semua layanan <span>→</span></button>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-open-service="pln"><span class="service-icon icon-electric">ϟ</span><strong>Listrik PLN</strong><span>Tagihan pascabayar</span><b>→</b></button>
+          <button class="quick-card" data-open-service="pdam"><span class="service-icon icon-water">≈</span><strong>Air PDAM</strong><span>Tagihan air bulanan</span><b>→</b></button>
+          <button class="quick-card" data-open-service="internet"><span class="service-icon icon-internet">⌁</span><strong>Internet</strong><span>WiFi rumah</span><b>→</b></button>
+          <button class="quick-card" data-view-link="tuition"><span class="service-icon icon-tuition">▤</span><strong>Biaya kuliah</strong><span>Cek tagihan semester</span><b>→</b></button>
+          <button class="quick-card" data-view-link="topup"><span class="service-icon icon-mobile">◉</span><strong>Pulsa &amp; data</strong><span>Isi ulang kapan saja</span><b>→</b></button>
+        </div>
+
+        <div class="section-heading recent-heading">
+          <div><h2>Transaksi terbaru</h2><p>Aktivitas pembayaran kamu</p></div>
+          <button class="text-button" data-view-link="history">Lihat semua <span>→</span></button>
+        </div>
+        <div class="recent-card" id="recent-transactions"></div>
+        <p class="demo-note"><span>ⓘ</span> Kipay adalah aplikasi simulasi. Tidak ada pembayaran atau saldo sungguhan.</p>
+      </section>
+
+      <section class="view" id="view-bills" aria-labelledby="bills-title" hidden>
+        <div class="page-intro"><div><p class="eyebrow">TAGIHAN BULANAN</p><h1 id="bills-title">Bayar tagihan</h1><p class="welcome-subtitle">Cek dan selesaikan tagihan rutinmu dalam beberapa langkah.</p></div></div>
+        <div class="service-tabs" role="tablist" aria-label="Kategori tagihan">
+          <button class="service-tab active" role="tab" aria-selected="true" data-service="pln"><span>ϟ</span> Listrik PLN</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="pdam"><span>≈</span> PDAM</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="internet"><span>⌁</span> Internet</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="seminar"><span>◇</span> Seminar / Event</button>
+        </div>
+        <div class="content-columns">
+          <section class="form-panel">
+            <div class="panel-heading"><span class="panel-step">01</span><div><h2 id="service-heading">Tagihan listrik PLN</h2><p>Masukkan nomor pelanggan untuk melihat tagihan.</p></div></div>
+            <form id="bill-form" novalidate>
+              <label class="field-label" for="customer-number" id="customer-label">ID Pelanggan</label>
+              <div class="input-wrap"><span class="input-leading">#</span><input id="customer-number" name="customerNumber" inputmode="numeric" autocomplete="off" placeholder="Contoh: 123456789012" aria-describedby="customer-hint customer-error"><button type="button" class="clear-input" id="clear-customer" aria-label="Hapus nomor">×</button></div>
+              <p class="field-hint" id="customer-hint">Masukkan 8–12 digit nomor pelanggan.</p><p class="field-error" id="customer-error" role="alert"></p>
+              <button class="button button-primary full-button" type="submit" id="check-bill-button">Cek tagihan <span>→</span></button>
+            </form>
+            <div class="sample-hint"><span>✦</span><div><strong>Coba nomor demo</strong><p id="sample-numbers">123456789012 · 123456789013 · 123456789014</p></div></div>
+          </section>
+          <section class="result-panel" id="bill-result" aria-live="polite">
+            <div class="empty-result"><div class="empty-graphic"><span>▣</span><i>⌕</i></div><h3>Tagihanmu muncul di sini</h3><p>Masukkan ID pelanggan di samping untuk melihat rincian tagihan.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-tuition" aria-labelledby="tuition-title" hidden>
+        <div class="page-intro tuition-intro"><div><p class="eyebrow">PENDIDIKAN</p><h1 id="tuition-title">Biaya kuliah</h1><p class="welcome-subtitle">Cek cicilan semester dan bayar sesuai kemampuanmu.</p></div><div class="tuition-badge">✦ Pembayaran fleksibel</div></div>
+        <section class="form-panel tuition-search">
+          <div class="panel-heading"><span class="panel-step">01</span><div><h2>Cari tagihan mahasiswa</h2><p>Masukkan NIM terdaftar untuk melihat daftar cicilan.</p></div></div>
+          <form id="tuition-form" class="tuition-form" novalidate>
+            <div class="tuition-input-block"><label class="field-label" for="nim-input">Nomor Induk Mahasiswa (NIM)</label><div class="input-wrap"><span class="input-leading">▤</span><input id="nim-input" inputmode="numeric" maxlength="12" placeholder="Masukkan 12 digit NIM" aria-describedby="nim-error"></div><p class="field-error" id="nim-error" role="alert"></p></div>
+            <button type="submit" class="button button-primary tuition-submit" id="check-tuition-button">Lihat tagihan <span>→</span></button>
+          </form>
+          <p class="tuition-samples">NIM demo: <button type="button" data-fill-nim="202310000001">202310000001</button><button type="button" data-fill-nim="202310000002">202310000002</button><button type="button" data-fill-nim="202310000003">202310000003</button></p>
+        </section>
+        <section class="tuition-results" id="tuition-results" aria-live="polite"><div class="tuition-empty"><span>▤</span><strong>Belum ada tagihan ditampilkan</strong><p>Tagihan semester akan tampil setelah NIM berhasil diverifikasi.</p></div></section>
+      </section>
+
+      <section class="view" id="view-topup" aria-labelledby="topup-title" hidden>
+        <div class="page-intro"><div><p class="eyebrow">ISI ULANG</p><h1 id="topup-title">Pulsa &amp; paket data</h1><p class="welcome-subtitle">Isi ulang nomor pilihanmu, praktis tanpa pindah aplikasi.</p></div></div>
+        <div class="topup-layout">
+          <section class="form-panel topup-form-panel">
+            <div class="panel-heading"><span class="panel-step">01</span><div><h2>Detail pengisian</h2><p>Pilih provider dan produk yang kamu butuhkan.</p></div></div>
+            <form id="topup-form" novalidate>
+              <p class="field-label" id="provider-label">Pilih provider</p>
+              <div class="provider-grid" id="provider-grid" role="radiogroup" aria-labelledby="provider-label"></div>
+              <label class="field-label phone-label" for="phone-input">Nomor handphone</label>
+              <div class="input-wrap"><span class="input-leading">🇮🇩</span><input id="phone-input" inputmode="tel" maxlength="13" placeholder="08xx xxxx xxxx" aria-describedby="phone-error"></div><p class="field-error" id="phone-error" role="alert"></p>
+              <p class="field-label product-label" id="product-label">Pilih produk</p>
+              <div class="product-switch" role="group" aria-labelledby="product-label"><button class="product-switch-button active" type="button" data-product-type="pulsa" aria-pressed="true">Pulsa</button><button class="product-switch-button" type="button" data-product-type="data" aria-pressed="false">Paket data</button></div>
+              <div class="product-grid" id="product-grid"></div>
+              <p class="field-error" id="product-error" role="alert"></p>
+              <button class="button button-primary full-button" type="submit" id="topup-submit">Lanjutkan <span>→</span></button>
+            </form>
+          </section>
+          <aside class="topup-aside">
+            <div class="topup-aside-illustration"><div class="signal signal-one"></div><div class="signal signal-two"></div><div class="signal signal-three"></div><span>◉</span><b>+</b></div>
+            <h3>Selalu terhubung</h3><p>Pulsa dan paket data untuk semua kebutuhanmu, kapan pun dibutuhkan.</p>
+            <div class="provider-logos"><span class="telkomsel">t</span><span class="xl">XL</span><span class="isat">IM3</span><span class="tri">3</span><span class="smart">SF</span><span class="axis">AXIS</span></div>
+            <div class="tip-box"><span>✦</span><p><strong>Tips:</strong> Pastikan nomor tujuan sudah benar sebelum melanjutkan pembayaran.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-history" aria-labelledby="history-title" hidden>
+        <div class="page-intro history-intro"><div><p class="eyebrow">AKTIVITAS KAMU</p><h1 id="history-title">Riwayat transaksi</h1><p class="welcome-subtitle">Semua pembayaran tersimpan aman di perangkat ini.</p></div><button class="button button-outline" id="clear-history"><span>⌫</span> Hapus riwayat</button></div>
+        <div class="history-stats">
+          <article class="stat-card"><span class="stat-icon stat-green">↗</span><div><span>Total transaksi</span><strong id="history-count">0</strong><small>pembayaran berhasil</small></div></article>
+          <article class="stat-card"><span class="stat-icon stat-yellow">◈</span><div><span>Total pengeluaran</span><strong id="history-total">Rp0</strong><small>akumulasi transaksi</small></div></article>
+          <article class="stat-card"><span class="stat-icon stat-blue">◷</span><div><span>Transaksi terakhir</span><strong id="history-last">—</strong><small>tanggal pembayaran</small></div></article>
+        </div>
+        <section class="spending-panel" aria-labelledby="spending-title">
+          <div class="spending-heading"><div><h2 id="spending-title">Ringkasan pengeluaran</h2><p>Transaksi per bulan dalam 6 bulan terakhir</p></div><span class="spending-total" id="chart-total">Rp0</span></div>
+          <div class="spending-chart" id="spending-chart" role="img" aria-label="Grafik pengeluaran per bulan"></div>
+        </section>
+        <section class="history-panel">
+          <div class="history-toolbar"><div><h2>Semua transaksi</h2><p>Daftar pembayaran kamu</p></div><label class="filter-label" for="history-filter">Filter <select id="history-filter"><option value="all">Semua layanan</option><option value="bill">Tagihan</option><option value="tuition">Biaya kuliah</option><option value="topup">Pulsa &amp; data</option></select></label></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">TRANSAKSI</th><th scope="col">ID / NOMOR TUJUAN</th><th scope="col">TANGGAL</th><th scope="col">METODE</th><th scope="col">JUMLAH</th><th scope="col">STATUS</th></tr></thead><tbody id="history-body"></tbody></table></div>
+          <div class="history-empty" id="history-empty" hidden><span>◷</span><strong>Belum ada transaksi</strong><p>Transaksi yang berhasil akan muncul di sini.</p><button class="text-button" data-view-link="bills">Mulai bayar <span>→</span></button></div>
+        </section>
+        <p class="demo-note"><span>ⓘ</span> Data riwayat disimpan di localStorage browser kamu dan tidak dikirim ke server.</p>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <button class="mobile-nav-link active" data-view-link="dashboard"><span>⌂</span>Beranda</button>
+    <button class="mobile-nav-link" data-view-link="bills"><span>▣</span>Tagihan</button>
+    <button class="mobile-nav-link" data-view-link="tuition"><span>▤</span>Kuliah</button>
+    <button class="mobile-nav-link" data-view-link="topup"><span>◉</span>Pulsa</button>
+    <button class="mobile-nav-link" data-view-link="history"><span>◷</span>Riwayat</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="payment-modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal-close" id="modal-close" aria-label="Tutup">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
