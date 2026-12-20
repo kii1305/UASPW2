@@ -2,7 +2,7 @@
 
 Kipay adalah aplikasi web frontend untuk simulasi pembayaran tagihan, biaya kuliah, pulsa, dan paket data. Aplikasi menggunakan HTML5, CSS3, dan Vanilla JavaScript tanpa backend; transaksi dan saldo tidak melibatkan uang sungguhan.
 
-Pengguna demo yang ditampilkan: **Riski**.
+Link Demo : https://youtu.be/JLzpixkw_K4
 
 ## Menjalankan aplikasi
 
